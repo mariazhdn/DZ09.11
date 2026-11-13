@@ -5,7 +5,7 @@ typedef unsigned int uint;
 
 class Sorting
 {
-    int* _arr = nullptr;
+    int *_arr = nullptr;
     size_t _size = 0;
 
     bool is_sorted(const int *arr, size_t n) const
@@ -14,28 +14,27 @@ class Sorting
         {
             if (arr[i] > arr[i + 1])
             {
-                return false; 
+                return false;
             }
         }
-        return true; 
+        return true;
     }
 
-    public:
-
-    Sorting(int* arr, size_t size)
+public:
+    Sorting(int *arr, size_t size)
     {
-        if(size != 0 && arr != nullptr)
+        if (size != 0 && arr != nullptr)
         {
             _size = size;
             _arr = new int[size];
-            for(size_t i = 0; i < _size; ++i)
+            for (size_t i = 0; i < _size; ++i)
             {
                 _arr[i] = arr[i];
             }
         }
     }
 
-    int* get_arr()
+    int *get_arr()
     {
         return _arr;
     }
@@ -43,28 +42,38 @@ class Sorting
     void gnome_sort_asc()
     {
         int count = 0;
-        if(_size > 1 && _arr != nullptr)
+        if (_size > 1 && _arr != nullptr)
         {
             size_t i = 0;
-            while(i < _size - 1)
+            while (i < _size - 1)
             {
-                if(_arr[i] > _arr[i + 1])
+                if (_arr[i] > _arr[i + 1])
                 {
                     swap(_arr[i], _arr[i + 1]);
-                    if (i == 0) { ++i; }
-                    else { --i; }
+                    if (i == 0)
+                    {
+                        ++i;
+                    }
+                    else
+                    {
+                        --i;
+                    }
 
                     count++;
                 }
-                else { ++i; }
+                else
+                {
+                    ++i;
+                }
             }
         }
         cout << "Swap count: " << count << endl;
     }
 
-    void stupid_sort_asc() 
+    void stupid_sort_asc()
     {
-        if (_arr == nullptr || _size <= 1) return;
+        if (_arr == nullptr || _size <= 1)
+            return;
 
         int temp;
         int count = 0;
@@ -88,7 +97,7 @@ class Sorting
     {
         long long iterations = 0;
         if (_arr != nullptr && _size > 0)
-        { 
+        {
             for (int i = 0; i < (int)_size - 1; i++)
             {
                 bool swapped = false;
@@ -110,10 +119,10 @@ class Sorting
         cout << "Iterations: " << iterations << endl;
     }
 
-    void selection_sort_min(int& iterations)
+    void selection_sort_min(int &iterations)
     {
         iterations = 0;
-        
+
         if (_arr != nullptr && _size > 0)
         {
             if (is_sorted(_arr, _size))
@@ -141,10 +150,10 @@ class Sorting
             }
         }
     }
-    void selection_sort_max(int& iterations)
+    void selection_sort_max(int &iterations)
     {
         iterations = 0;
-        
+
         if (_arr != nullptr && _size > 0)
         {
             if (is_sorted(_arr, _size))
@@ -173,20 +182,42 @@ class Sorting
         }
     }
 
+    void insertSort()
+    {
+        long long iterations = 0;
+
+        for (int i = 1; i < _size; i++)
+        {
+            int insert = _arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && _arr[j] > insert)
+            {
+                iterations++;
+                _arr[j + 1] = _arr[j];
+                j = j - 1;
+            }
+
+            _arr[j + 1] = insert;
+        }
+
+        cout << "Iterations: " << iterations << endl;
+    }
+
     ~Sorting()
     {
-        if(_arr != nullptr)
+        if (_arr != nullptr)
         {
             delete[] _arr;
         }
     }
 };
 
-void fill_array_randomly(int* arr, uint size)
+void fill_array_randomly(int *arr, uint size)
 {
     for (uint i = 0; i < size; i++)
     {
-        arr[i] = rand() % 101; 
+        arr[i] = rand() % 101;
     }
 }
 
@@ -200,29 +231,32 @@ int main()
 
     if (n > 0)
     {
-        int* base_arr = new int[n];
+        int *base_arr = new int[n];
         fill_array_randomly(base_arr, n);
 
-        int* arr_gnome = new int[n];
-        int* arr_stupid = new int[n];
-        int* arr_bubble = new int[n];
-        int* arr_select_min = new int[n]; 
-        int* arr_select_max = new int[n];
+        int *arr_gnome = new int[n];
+        int *arr_stupid = new int[n];
+        int *arr_bubble = new int[n];
+        int *arr_select_min = new int[n];
+        int *arr_select_max = new int[n];
+        int *arr_insert = new int[n];
 
         for (size_t i = 0; i < n; i++)
         {
             arr_gnome[i] = base_arr[i];
             arr_stupid[i] = base_arr[i];
             arr_bubble[i] = base_arr[i];
-            arr_select_min[i] = base_arr[i];  
-            arr_select_max[i] = base_arr[i]; 
+            arr_select_min[i] = base_arr[i];
+            arr_select_max[i] = base_arr[i];
+            arr_insert[i] = base_arr[i];
         }
 
         Sorting s_gnome(arr_gnome, n);
         Sorting s_stupid(arr_stupid, n);
         Sorting s_bubble(arr_bubble, n);
-        Sorting s_select_min(arr_select_min, n); 
+        Sorting s_select_min(arr_select_min, n);
         Sorting s_select_max(arr_select_max, n);
+        Sorting s_insert(arr_insert, n);
 
         cout << "\nComparing sorting algorithms for " << n << " elements:\n" << endl;
 
@@ -245,12 +279,16 @@ int main()
         s_select_max.selection_sort_max(select_max_iter);
         cout << "Iterations: " << select_max_iter << endl;
 
+        cout << "\n Insert sort:" << endl;
+        s_insert.insertSort();
+
         delete[] base_arr;
         delete[] arr_gnome;
         delete[] arr_stupid;
         delete[] arr_bubble;
-        delete[] arr_select_min; 
-        delete[] arr_select_max; 
+        delete[] arr_select_min;
+        delete[] arr_select_max;
+        delete[] arr_insert;
     }
 
     return 0;
