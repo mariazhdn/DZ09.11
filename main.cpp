@@ -20,6 +20,47 @@ class Sorting
         return true;
     }
 
+    void quick_sort(int left, int right, long long &iterations)
+    {
+        if (left >= right)
+        {
+            return;
+        }
+
+        int pivot = _arr[(left + right) / 2];
+        int i = left;
+        int j = right;
+
+        while (i <= j)
+        {
+            while (_arr[i] < pivot)
+            {
+                i++;
+            }
+            while (_arr[j] > pivot)
+            {
+                j--;
+            }
+            if (i <= j)
+            {
+                int temp = _arr[i];
+                _arr[i] = _arr[j];
+                _arr[j] = temp;
+                i++;
+                j--;
+                iterations++;
+            }
+        }
+
+        if (left < j)
+        {
+            quick_sort(left, j, iterations);
+        }
+        if (i < right)
+        {
+            quick_sort(i, right, iterations);
+        }
+    }
 public:
     Sorting(int *arr, size_t size)
     {
@@ -37,6 +78,16 @@ public:
     int *get_arr()
     {
         return _arr;
+    }
+
+    void quick_sort_asc()
+    {
+        long long iterations = 0;
+        if (_arr != nullptr && _size > 1)
+        {
+            quick_sort(0, (int)_size - 1, iterations);
+        }
+        cout << "Iterations: " << iterations << endl;
     }
 
     void gnome_sort_asc()
@@ -240,6 +291,7 @@ int main()
         int *arr_select_min = new int[n];
         int *arr_select_max = new int[n];
         int *arr_insert = new int[n];
+        int *arr_quick = new int[n];
 
         for (size_t i = 0; i < n; i++)
         {
@@ -249,6 +301,7 @@ int main()
             arr_select_min[i] = base_arr[i];
             arr_select_max[i] = base_arr[i];
             arr_insert[i] = base_arr[i];
+            arr_quick[i] = base_arr[i];
         }
 
         Sorting s_gnome(arr_gnome, n);
@@ -257,6 +310,7 @@ int main()
         Sorting s_select_min(arr_select_min, n);
         Sorting s_select_max(arr_select_max, n);
         Sorting s_insert(arr_insert, n);
+        Sorting s_quick(arr_quick, n);
 
         cout << "\nComparing sorting algorithms for " << n << " elements:\n" << endl;
 
@@ -281,6 +335,9 @@ int main()
 
         cout << "\n Insert sort:" << endl;
         s_insert.insertSort();
+        
+        cout << "\n Quick sort:" << endl;
+        s_quick.quick_sort_asc();
 
         delete[] base_arr;
         delete[] arr_gnome;
@@ -289,6 +346,7 @@ int main()
         delete[] arr_select_min;
         delete[] arr_select_max;
         delete[] arr_insert;
+        delete[] arr_quick;
     }
 
     return 0;
